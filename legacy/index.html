@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="FuelCalc - Premium fuel efficiency calculator and vehicle mileage analyzer. Compare vehicles, check fuel economy ratings, and calculate fuel costs.">
+    <title>FuelCalc | Vehicle Mileage & Fuel Efficiency Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2.5" fill="none" />
+                        <path d="M20 8 L20 20 L28 24" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" fill="none" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#22c55e" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span>FuelCalc</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#vehicles" class="nav-link">Vehicles</a>
+                <a href="#calculator" class="nav-link">Calculator</a>
+                <a href="#mileage-guide" class="nav-link">Mileage Guide</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box" id="navSearch" style="position: relative;">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <input type="text" placeholder="Search vehicles globally..." id="searchInput" autocomplete="off">
+
+                    <!-- Global Search Results Dropdown -->
+                    <div class="global-search-results" id="globalSearchResults" style="display: none;">
+                        <div id="globalSearchLoading" class="global-search-loading" style="display: none;">
+                            <div class="spinner"></div> Searching global database...
+                        </div>
+                        <div id="globalSearchContent"></div>
+                    </div>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#vehicles" class="mobile-link">Vehicles</a>
+        <a href="#calculator" class="mobile-link">Calculator</a>
+        <a href="#mileage-guide" class="mobile-link">Mileage Guide</a>
+        <a href="#about" class="mobile-link">About</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🔥 India's #1 Fuel Efficiency Analyzer</div>
+            <h1>Know Your Vehicle's <span class="gradient-text">True Mileage</span></h1>
+            <p class="hero-subtitle">Compare fuel efficiency across 15+ popular vehicles. See real-world mileage ratings
+                with
+                our animated speedometer — <span class="text-green">Green</span> for good, <span
+                    class="text-yellow">Yellow</span> for average, <span class="text-red">Red</span> for bad.</p>
+            <div class="hero-actions">
+                <a href="#vehicles" class="btn btn-primary">
+                    <span>Explore Vehicles</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                </a>
+                <a href="#calculator" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                        <line x1="4" x2="4" y1="22" y2="15" />
+                    </svg>
+                    <span>Fuel Calculator</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Vehicles</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Accurate Data</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-number">Real</span>
+                    <span class="stat-label">World Mileage</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-gauge-container">
+            <canvas id="heroGauge" width="360" height="260"></canvas>
+            <div class="hero-gauge-label">
+                <span class="gauge-value" id="heroGaugeValue">0</span>
+                <span class="gauge-unit">km/l</span>
+            </div>
+            <div class="gauge-legend">
+                <span class="legend-item"><span class="dot dot-red"></span>Bad</span>
+                <span class="legend-item"><span class="dot dot-yellow"></span>Average</span>
+                <span class="legend-item"><span class="dot dot-green"></span>Good</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fuel Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <h2>Fuel <span class="gradient-text">Calculator</span></h2>
+                <p>Calculate your vehicle's real-world fuel efficiency</p>
+            </div>
+            <div class="calc-container">
+                <div class="calc-inputs">
+                    <div class="input-group" style="position: relative;">
+                        <label for="calcVehicleSearch">Search Vehicle</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="calcVehicleSearch" placeholder="E.g., Honda City, Swift..."
+                                autocomplete="off">
+                        </div>
+                        <ul class="autocomplete-list" id="calcAutocomplete" style="display: none;"></ul>
+                    </div>
+                    <div id="calcSelectedVehicle" class="calc-selected-vehicle" style="display: none;">
+                        <div class="selected-vehicle-img" id="selectedVehicleImg"></div>
+                        <div class="selected-vehicle-info">
+                            <div class="selected-vehicle-name" id="selectedVehicleName">--</div>
+                            <div class="selected-vehicle-mileage" id="selectedVehicleMileage">-- km/l expected</div>
+                        </div>
+                        <button id="clearSelectedVehicle" class="clear-vehicle-btn">✕</button>
+                    </div>
+                    <input type="hidden" id="calcVehicleType" value="Car">
+                    <input type="hidden" id="calcExpectedMileage" value="">
+                    <div class="input-group">
+                        <label for="calcOdoStart">Mileage Before Start</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="calcOdoStart" placeholder="25000" value="25000">
+                            <span class="input-unit">km</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="calcOdoEnd">Mileage After Ride</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="calcOdoEnd" placeholder="25150" value="25150">
+                            <span class="input-unit">km</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="calcFuel">Fuel Added</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="calcFuel" placeholder="10" value="10">
+                            <span class="input-unit">L</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="calcPrice">Fuel Price (per litre)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="calcPrice" placeholder="102.50" value="102.50" step="0.01">
+                            <span class="input-unit">₹</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-calculate" id="calcBtn">
+                        <span>Calculate</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="calc-results">
+                    <div class="calc-gauge-wrapper">
+                        <canvas id="calcGauge" width="320" height="230"></canvas>
+                        <div class="calc-gauge-label">
+                            <span class="gauge-value" id="calcGaugeValue">--</span>
+                            <span class="gauge-unit">km/l</span>
+                        </div>
+                        <div class="calc-gauge-rating" id="calcGaugeRating"></div>
+                    </div>
+                    <div class="calc-analysis" id="calcAnalysis">
+                        <h3>Your Mileage Analysis</h3>
+                        <p class="analysis-text" id="analysisText">Enter values and click Calculate to see your results.
+                        </p>
+                    </div>
+                    <div class="calc-stats" id="calcStats">
+                        <div class="calc-stat">
+                            <div class="calc-stat-icon">🛣️</div>
+                            <div class="calc-stat-info">
+                                <span class="calc-stat-label">Distance</span>
+                                <span class="calc-stat-value" id="statDistance">-- km</span>
+                            </div>
+                        </div>
+                        <div class="calc-stat">
+                            <div class="calc-stat-icon">⛽</div>
+                            <div class="calc-stat-info">
+                                <span class="calc-stat-label">Fuel Used</span>
+                                <span class="calc-stat-value" id="statFuel">-- L</span>
+                            </div>
+                        </div>
+                        <div class="calc-stat">
+                            <div class="calc-stat-icon">💰</div>
+                            <div class="calc-stat-info">
+                                <span class="calc-stat-label">Fuel Cost</span>
+                                <span class="calc-stat-value" id="statCost">₹ --</span>
+                            </div>
+                        </div>
+                        <div class="calc-stat">
+                            <div class="calc-stat-icon">🌿</div>
+                            <div class="calc-stat-info">
+                                <span class="calc-stat-label">CO₂ Saved</span>
+                                <span class="calc-stat-value" id="statCO2">-- kg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-section" id="vehicles">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore <span class="gradient-text">Vehicles</span></h2>
+                <p>Browse our comprehensive vehicle database with real mileage data</p>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="Motorcycle">Motorcycles</button>
+                <button class="filter-btn" data-filter="Car">Cars</button>
+                <button class="filter-btn" data-filter="SUV">SUVs</button>
+                <button class="filter-btn" data-filter="Scooter">Scooters</button>
+                <button class="filter-btn" data-filter="Electric">Electric</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Grid -->
+    <section class="vehicles-section">
+        <div class="container">
+            <div class="vehicle-grid" id="vehicleGrid">
+                <!-- Vehicles will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Detail Modal -->
+    <div class="modal-overlay" id="vehicleModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+            <div class="modal-body">
+                <!-- Left: Vehicle Info -->
+                <div class="modal-left">
+                    <div class="modal-carousel">
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- Carousel slides injected by JS -->
+                        </div>
+                        <button class="carousel-btn carousel-prev" id="carouselPrev">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m15 18-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button class="carousel-btn carousel-next" id="carouselNext">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
+                        </button>
+                        <div class="carousel-dots" id="carouselDots"></div>
+                    </div>
+                    <div class="modal-thumbnails" id="modalThumbnails">
+                        <!-- Thumbnails injected by JS -->
+                    </div>
+                    <div class="modal-highlights" id="modalHighlights">
+                        <!-- Highlights injected by JS -->
+                    </div>
+                    <div class="modal-description" id="modalDescription"></div>
+                </div>
+
+                <!-- Right: Specs + Gauge -->
+                <div class="modal-right">
+                    <div class="modal-header-info">
+                        <h2 id="modalTitle"></h2>
+                        <div class="modal-tags" id="modalTags"></div>
+                    </div>
+                    <div class="modal-specs" id="modalSpecs">
+                        <!-- Specs injected by JS -->
+                    </div>
+                    <div class="modal-gauge-section">
+                        <h3>Fuel Efficiency Analysis</h3>
+                        <div class="modal-gauge-wrapper">
+                            <canvas id="modalGauge" width="320" height="230"></canvas>
+                            <div class="modal-gauge-label">
+                                <span class="gauge-value" id="modalGaugeValue">0</span>
+                                <span class="gauge-unit">km/l</span>
+                            </div>
+                            <div class="modal-gauge-rating" id="modalGaugeRating"></div>
+                        </div>
+                    </div>
+                    <div class="modal-price" id="modalPrice"></div>
+                    
+                    <!-- Modal Fuel Calculator -->
+                    <div class="modal-calculator" id="modalCalculator" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                        <h3>Calculate for this vehicle</h3>
+                        <div style="display: grid; gap: 10px; margin-top: 15px;">
+                            <div class="input-group" style="margin-bottom: 0;">
+                                <label for="modalCalcDistance" style="font-size: 0.8rem;">Distance (km)</label>
+                                <div class="input-wrapper" style="margin-bottom: 0;">
+                                    <input type="number" id="modalCalcDistance" placeholder="150">
+                                </div>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 0;">
+                                <label for="modalCalcFuel" style="font-size: 0.8rem;">Fuel Added (L)</label>
+                                <div class="input-wrapper" style="margin-bottom: 0;">
+                                    <input type="number" id="modalCalcFuel" placeholder="5">
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" id="modalCalcBtn" style="width: 100%; padding: 0.6rem;">Calculate</button>
+                        </div>
+                        <div id="modalCalcResult" style="margin-top: 15px; display: none; text-align: center; padding: 15px; background: var(--bg-secondary); border-radius: 12px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);" id="modalCalcMileage">-- km/l</div>
+                            <div id="modalCalcRating" style="font-weight: 500; margin-top: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Mileage Guide Section -->
+    <section class="guide-section" id="mileage-guide">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mileage <span class="gradient-text">Guide</span></h2>
+                <p>Understanding fuel efficiency ratings</p>
+            </div>
+            <div class="guide-grid">
+                <div class="guide-card guide-good">
+                    <div class="guide-icon">🟢</div>
+                    <h3>Good Mileage</h3>
+                    <div class="guide-range">
+                        <div>Bikes: &gt; 45 km/l</div>
+                        <div>Cars: &gt; 18 km/l</div>
+                        <div>Scooters: &gt; 50 km/l</div>
+                    </div>
+                    <p>Excellent fuel efficiency. Your vehicle is performing optimally. Keep up regular maintenance for
+                        best
+                        results.</p>
+                </div>
+                <div class="guide-card guide-avg">
+                    <div class="guide-icon">🟡</div>
+                    <h3>Average Mileage</h3>
+                    <div class="guide-range">
+                        <div>Bikes: 30–45 km/l</div>
+                        <div>Cars: 12–18 km/l</div>
+                        <div>Scooters: 35–50 km/l</div>
+                    </div>
+                    <p>Decent fuel efficiency. Consider checking tyre pressure, air filter, and driving habits to
+                        improve mileage.
+                    </p>
+                </div>
+                <div class="guide-card guide-bad">
+                    <div class="guide-icon">🔴</div>
+                    <h3>Bad Mileage</h3>
+                    <div class="guide-range">
+                        <div>Bikes: &lt; 30 km/l</div>
+                        <div>Cars: &lt; 12 km/l</div>
+                        <div>Scooters: &lt; 35 km/l</div>
+                    </div>
+                    <p>Poor fuel efficiency. Service your vehicle immediately. Check for engine issues, old spark plugs,
+                        or
+                        clogged filters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About <span class="gradient-text">FuelCalc</span></h2>
+                <p>Your trusted companion for vehicle fuel analysis</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>FuelCalc is India's most comprehensive fuel efficiency analyzer. We provide real-world mileage
+                        data for
+                        popular motorcycles, cars, SUVs, scooters, and electric vehicles.</p>
+                    <p>Our animated speedometer gauges give you an instant visual understanding of how fuel-efficient a
+                        vehicle is
+                        — <span class="text-green">Green</span> means great mileage, <span
+                            class="text-yellow">Yellow</span> means
+                        average, and <span class="text-red">Red</span> means it could be better.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="feature-icon">📊</span>
+                            <span>Real-time fuel analysis</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">🏍️</span>
+                            <span>15+ vehicles database</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">⚡</span>
+                            <span>Instant mileage rating</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">💰</span>
+                            <span>Cost calculator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="20" r="18" stroke="url(#logoGrad2)" stroke-width="2.5"
+                                    fill="none" />
+                                <path d="M20 8 L20 20 L28 24" stroke="url(#logoGrad2)" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                <defs>
+                                    <linearGradient id="logoGrad2" x1="0" y1="0" x2="40" y2="40">
+                                        <stop offset="0%" stop-color="#22c55e" />
+                                        <stop offset="100%" stop-color="#06b6d4" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span>FuelCalc</span>
+                    </a>
+                    <p>India's #1 Vehicle Fuel Efficiency Analyzer</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#vehicles">Vehicles</a>
+                    <a href="#calculator">Calculator</a>
+                    <a href="#mileage-guide">Mileage Guide</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Vehicle Types</h4>
+                    <a href="#" onclick="filterVehicles('Motorcycle')">Motorcycles</a>
+                    <a href="#" onclick="filterVehicles('Car')">Cars</a>
+                    <a href="#" onclick="filterVehicles('SUV')">SUVs</a>
+                    <a href="#" onclick="filterVehicles('Scooter')">Scooters</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FuelCalc. All vehicle data sourced from manufacturer specifications.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
